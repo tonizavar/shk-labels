@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Генератор товарных этикеток Wildberries 40 × 40 мм с QR и Code 128.">
+  <meta name="theme-color" content="#101523">
+  <title>Генератор ШК · Этикетки Wildberries</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="qrcode.js"></script>
+  <script defer src="jsbarcode.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Генератор ШК, главная"><span class="brand-mark" aria-hidden="true"></span>Генератор ШК</a>
+      <button class="share quiet" type="button" id="share">Скопировать ссылку</button>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Этикетки<br> для <span>Wildberries</span></h1>
+        <p>Введи номер ШК или текст со сканера. Распечатай этикетку 40 × 40 мм или сохрани её в PNG.</p>
+      </div>
+      <div class="layout">
+        <section class="input-panel panel" aria-labelledby="input-title">
+          <h2 id="input-title">Данные товара</h2>
+          <form id="form" novalidate>
+            <label for="shk">Номер ШК или текст со сканера</label>
+            <input id="shk" type="text" placeholder="Например, 12345678901" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="24" aria-describedby="hint error">
+            <p class="hint" id="hint">От 1 до 12 цифр или код со звёздочкой. Русская раскладка сканера поддерживается.</p>
+            <p class="error" id="error" role="alert" hidden></p>
+            <button type="submit" class="primary">Создать этикетку</button>
+          </form>
+          <button type="button" class="example quiet" id="example">Попробовать на примере</button>
+        </section>
+        <section class="output-panel panel" aria-labelledby="output-title">
+          <div class="panel-heading">
+            <h2 id="output-title">Предпросмотр</h2>
+            <span class="size">40 × 40 мм</span>
+          </div>
+          <div class="stage">
+            <div class="sheet">
+              <canvas id="label" width="640" height="640" role="img" aria-label="Образец этикетки с QR и штрихкодом"></canvas>
+            </div>
+            <span class="sample" id="sample">Образец</span>
+          </div>
+          <div class="code-row">
+            <label for="payload">Текст внутри ШК</label>
+            <input id="payload" readonly aria-label="Текст внутри ШК">
+          </div>
+          <div class="actions">
+            <button type="button" class="secondary" id="download" disabled>Скачать PNG</button>
+            <button type="button" class="secondary" id="print" disabled>Печать</button>
+          </div>
+          <p class="print-note">Для печати выбери бумагу 40 × 40 мм и масштаб 100%.</p>
+        </section>
+      </div>
+    </main>
+    <footer>Генерация происходит в браузере. Введённые коды остаются на устройстве.</footer>
+    <p id="feedback" class="feedback" role="status"></p>
+  </div>
+</body>
+</html>
